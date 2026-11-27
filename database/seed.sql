@@ -16,6 +16,9 @@ TRUNCATE TABLE products;
 -- (the list of columns) VALUES (the data, in the SAME order as the columns)
 -- one ( ... ) = one product, separated by commas
 -- I don't write the id: AUTO_INCREMENT gives 1, 2, 3... by itself
+-- the ORDER of the rows here = the order on the closet page (ORDER BY id).
+-- The Star Tank and the Caramel Skirt share the same photo, so I keep them
+-- apart (Plaid goes between them) so the closet doesn't show the same photo twice side by side
 INSERT INTO products (name, description, price, image, size, item_condition) VALUES
 (
   'Bubblegum Cropped Baby Tee & Denim Y2K Mini Skirt',
@@ -28,14 +31,14 @@ INSERT INTO products (name, description, price, image, size, item_condition) VAL
   12.00, 'images/item2.jpg', 'M', 'Very Good'
 ),
 (
-  'Caramel Low-Rise Mini Skirt',
-  'Brown low-rise mini skirt in a warm caramel colour, a true Y2K classic.',
-  22.00, 'images/item2.jpg', 'M', 'Very Good'
-),
-(
   'Plaid Dream Crop',
   'Long-sleeve cropped top in a blue, white and black plaid pattern. Perfect for lectures and coffee dates.',
   14.00, 'images/item4.jpg', 'S', 'Excellent'
+),
+(
+  'Caramel Low-Rise Mini Skirt',
+  'Brown low-rise mini skirt in a warm caramel colour, a true Y2K classic.',
+  22.00, 'images/item2.jpg', 'M', 'Very Good'
 ),
 (
   'Midnight Off-Shoulder Top',

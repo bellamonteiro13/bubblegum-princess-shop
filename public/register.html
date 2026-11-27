@@ -22,7 +22,8 @@
           <li><a href="closet.html">Shop</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
-          <li><a href="register.html">Register</a></li>
+          <li class="guest-only"><a href="login.html">Login</a></li> <!-- guest-only = hidden by auth.js when logged in -->
+          <li class="guest-only"><a href="register.html">Register</a></li>
         </ul>
       </nav>
     </div>
@@ -70,6 +71,8 @@
 
             <button type="submit" class="button">Create account ♥</button>
           </form>
+
+          <p class="form-switch">Already have an account? <a href="login.html">Log in</a></p>
         </div>
       </section>
     </div>
@@ -81,6 +84,7 @@
     <p>A student project from CCT College Dublin</p>
     </div>
   </footer>
+<script src="auth.js"></script> <!-- shows "Hi, name!" + Logout in the menu when logged in -->
 <script src="register.js"></script> <!-- the JS that checks the form and talks to the server -->
 </body>
 </html>

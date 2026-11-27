@@ -144,6 +144,57 @@ app.post("/api/register", async (req, res) => {
 });
 
 // ---------------------------------------------------------------------
+// LOGIN 🔑
+// ---------------------------------------------------------------------
+
+// POST /api/login : checks the email + password and says if they are correct
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body || {};
+  const cleanEmail = String(email || "").trim().toLowerCase();
+
+  // 1) validate on the server: both boxes must be filled in
+  const errors = {};
+  if (!EMAIL_PATTERN.test(cleanEmail)) {
+    errors.email = "Please enter a valid email.";
+  }
+  if (typeof password !== "string" || password === "") {
+    errors.password = "Please enter your password.";
+  }
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ message: "Please fix the highlighted fields.", errors });
+  }
+
+  try {
+    // 2) look for the user with this email (the ? keeps it safe from SQL injection)
+    const [users] = await db.query(
+      "SELECT id, name, email, password FROM users WHERE email = ?",
+      [cleanEmail]
+    );
+    const user = users[0]; // undefined if no one has this email
+
+    // 3) compare the typed password with the HASH saved in the database
+    // bcrypt.compare hashes the typed password the same way and checks if they match
+    // (we can never "un-hash" the saved one, so we compare hashes instead)
+    const passwordIsCorrect = user ? await bcrypt.compare(password, user.password) : false;
+
+    if (!passwordIsCorrect) {
+      // 401 = "Unauthorized". The SAME message for "no such email" and "wrong password",
+      // on purpose: so a stranger can't find out which emails have accounts 🕵️
+      return res.status(401).json({ message: "Email or password is incorrect." });
+    }
+
+    // 4) success! send back the user's info, but NEVER the password hash
+    res.json({
+      message: `Hi ${user.name}, welcome back! 💖`,
+      user: { id: user.id, name: user.name, email: user.email }
+    });
+  } catch (error) {
+    console.error("Login error:", error.message);
+    res.status(500).json({ message: "Sorry, something went wrong. Please try again later." });
+  }
+});
+
+// ---------------------------------------------------------------------
 // START the server: open the door and wait for customers 🚪
 // ---------------------------------------------------------------------
 app.listen(PORT, () => {

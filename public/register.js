@@ -125,8 +125,12 @@ registerForm.addEventListener("submit", async function (event) {
 
     if (response.ok) {
       // 201 Created 🎉
-      showSummary(result.message + " You can now log in.", "success");
+      showSummary(result.message + " Taking you to the login page...", "success");
       registerForm.reset(); // empty the boxes (same as CA1)
+      // wait 2 seconds so the user can read the message, then go to login
+      setTimeout(function () {
+        window.location.href = "login.html";
+      }, 2000);
     } else {
       // 400 (invalid data) or 409 (email already used): show the server's messages
       if (result.errors) {

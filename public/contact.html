@@ -22,7 +22,8 @@
           <li><a href="closet.html">Shop</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
-          <li><a href="register.html">Register</a></li>
+          <li class="guest-only"><a href="login.html">Login</a></li> <!-- guest-only = hidden by auth.js when logged in -->
+          <li class="guest-only"><a href="register.html">Register</a></li>
         </ul>
       </nav>
     </div>
@@ -87,6 +88,7 @@
     <p>A student project from CCT College Dublin</p>
     </div>
   </footer>
+<script src="auth.js"></script> <!-- shows "Hi, name!" + Logout in the menu when logged in -->
 <script src="script.js"></script>
 </body>
 </html>

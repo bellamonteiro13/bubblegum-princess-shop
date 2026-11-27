@@ -335,3 +335,27 @@ ol {
   background-color: #D8F5E3;
   color: #14532D;
 }
+
+/* ===== CA2: LOGGED-IN MENU ===== */
+.menu-greeting { /* "Hi, Isabella! 💖" in the menu */
+  font-weight: bold;
+  color: #B8256F;
+}
+
+.logout-button { /* a button that looks like the other menu links */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit; /* same font and size as the links */
+  color: #3B1F3A;
+  cursor: pointer; /* the little hand 👆 */
+}
+
+.logout-button:hover {
+  color: #E94FA3;
+  text-decoration: underline;
+}
+
+.form-switch { /* "New here? Create an account" under the form */
+  margin-top: 20px;
+}

@@ -57,19 +57,20 @@
 - [ ] "Add to basket" button on each card (comes with Phase 5)
 - [ ] Small fix: item7 photo crops the head → keep the top of photos visible (CA1 `show-top`)
 - [ ] (Bonus) Home page "Fresh in the Closet" also loaded from the DB 💾
+- [ ] (Polish, Phase 7) Last row has 1 lonely card (7 products) → either add 2 products (9 = 3×3, needs photos + Harvard refs) or centre the last row with CSS
 
 ## Phase 4: Register and login 🔐 (15 marks)
 - [x] Create `register.html` with a form (Full Name, Email, Password, Repeat Password — nothing else!)
 - [x] Reset file for testing: `npm run reset-db` (empties users + re-seeds products) 🔄
-- [ ] Create `login.html` with a form (email, password)
-- [ ] Frontend validation in JS (empty fields, email format, password length, passwords match) — reuse CA1 logic!
+- [x] Create `login.html` with a form (email, password)
+- [x] Frontend validation in JS (empty fields, email format, password length, passwords match) — reuse CA1 logic!
 - [x] Install `bcrypt` and hash passwords before saving 🎯 *What is hashing? Why not save the real password?*
 - [x] Route `POST /api/register`: check the data, check the email is not already used, save the user 🎯 *What is the `?` placeholder? (SQL injection)*
-- [ ] Route `POST /api/login`: find the user, compare the password with `bcrypt.compare` 🎯
-- [ ] Show friendly error messages (wrong password, email already exists…) 🎯 *Error handling / status codes 400, 401, 409, 500*
-- [x] 📝 Make errors super visible: red border on the wrong field + message + a top summary box (register ✅, login next)
+- [x] Route `POST /api/login`: find the user, compare the password with `bcrypt.compare` 🎯 *Why the same message for wrong email and wrong password?*
+- [x] Show friendly error messages (wrong password, email already exists…) 🎯 *Error handling / status codes 200, 201, 400, 401, 409, 500*
+- [x] 📝 Make errors super visible: red border on the wrong field + message + a top summary box (register ✅, login ✅)
 - [x] 📝 Validate on the SERVER too (never trust the browser alone) 🎯 *Why validate twice?* (register ✅)
-- [ ] Remember who is logged in (session or localStorage) and show "Hi, name!" + Logout 💾
+- [x] Remember who is logged in (localStorage `currentUser`, via `auth.js` on every page) and show "Hi, name!" + Logout 🎯 *Limitation: a real shop would use sessions/tokens* 💾
 
 ## Phase 5: Shopping basket 🧺 (part of 20 marks)
 - [ ] "Add to basket" saves the product in the basket (localStorage) 🎯 *What is localStorage?*
