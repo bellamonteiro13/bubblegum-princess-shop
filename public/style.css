@@ -478,3 +478,96 @@ ol {
 [hidden] {
   display: none !important;
 }
+
+/* =====================================================================
+   CA2: RESPONSIVE DESIGN (phones and tablets)
+   @media = "only use these rules WHEN the screen is this size or smaller".
+   The rules above are for big screens; these adjust them for smaller ones.
+   max-width: 1040px = "when the screen is 1040 pixels wide or LESS"
+   ===================================================================== */
+
+/* every image can never be wider than its box (stops sideways scrolling) */
+img {
+  max-width: 100%;
+}
+
+/* ---------- SMALL LAPTOPS AND TABLETS (1040px or less) ---------- */
+@media (max-width: 1040px) {
+  .container {
+    padding: 0 16px; /* a little space on the left and right, so nothing touches the screen edge */
+  }
+}
+
+/* ---------- TABLETS (900px or less) ---------- */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr); /* 3 columns → 2 columns */
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr; /* About page: the two windows go one under the other */
+  }
+
+  /* the header: the logo on top, the menu underneath (instead of side by side) */
+  .header-content {
+    flex-direction: column;
+    height: auto;        /* my CA1 header had a fixed 60px height, too small for two lines */
+    padding: 12px 0;
+    gap: 8px;
+  }
+
+  .menu-list {
+    flex-wrap: wrap;          /* if the links don't fit in one line, they go to the next line */
+    justify-content: center;  /* and stay in the middle */
+    gap: 8px 14px;            /* 8px between lines, 14px between links */
+  }
+}
+
+/* ---------- PHONES (600px or less) ---------- */
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr; /* 2 columns → 1 column: one product per line */
+  }
+
+  .window-body {
+    padding: 18px; /* smaller cushion inside the windows, so there is more room for content */
+  }
+
+  .window {
+    margin-top: 24px;
+  }
+
+  h1 {
+    font-size: 28px; /* titles a bit smaller so they fit */
+  }
+
+  /* basket rows on a phone:
+     [photo] name name
+     [photo] price  [Remove]   */
+  .basket-item {
+    grid-template-columns: 64px 1fr auto; /* photo | price | button */
+    gap: 8px 12px;
+  }
+
+  .basket-item img {
+    width: 64px;
+    height: 80px;
+    grid-row: span 2; /* the photo is as tall as both lines */
+  }
+
+  .basket-item-name {
+    grid-column: 2 / 4; /* the name uses the whole first line (columns 2 and 3) */
+  }
+
+  .basket-total {
+    font-size: 19px;
+  }
+
+  /* footer: the two texts one under the other, centred */
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+}

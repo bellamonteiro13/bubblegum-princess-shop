@@ -87,8 +87,8 @@
 - [x] (Bonus) Save the order in the DB with `POST /api/orders` → tables `orders` + `order_items` (FOREIGN KEYs, TRANSACTION, server recalculates the total) 🎯 *Why does the server calculate the total? What is a transaction?* 💾
 
 ## Phase 7: Frontend polish 💅
-- [ ] Add the new pages to the menu on every page (Basket, Login/Register)
-- [ ] Make it **responsive**: add `@media` queries so the 3-column grid becomes 1 column on phones 🎯 *What makes a site responsive?*
+- [x] Add the new pages to the menu on every page (Basket, Login/Register)
+- [x] Make it **responsive**: `@media` at 1040px (side padding), 900px (2 columns, header stacks, menu wraps, About 1 column) and 600px (1 column, smaller padding, basket rows, footer stacks) — tested on phone 375px + tablet 768px, no sideways scroll 🎯 *What makes a site responsive? viewport meta + @media + flexible grid*
 - [ ] 📝 Improve the colours: a calmer background, keep pink as an accent, check text contrast (WCAG checker) 🎯 *Why these colours?*
 - [ ] 📝 Improve the layout: consistent spacing, aligned cards, a clear menu with Basket + Login
 - [ ] 📝 Contact form: add the same visible error style as register/login
