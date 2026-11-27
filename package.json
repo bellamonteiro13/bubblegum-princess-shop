@@ -1,0 +1,19 @@
+{
+  "name": "bubblegum-princess-shop",
+  "version": "1.0.0",
+  "description": "CA2 Web Development - Bubblegum Princess e-commerce site (Node.js, Express, MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}

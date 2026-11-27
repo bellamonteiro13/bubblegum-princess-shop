@@ -1,0 +1,41 @@
+# =====================================================================
+# docker-compose.yml : the "instruction card" for my shop's database 🐳
+# It builds a MySQL 8.0 "lunchbox" (container) just for this project.
+#
+# Start it:  docker compose up -d     (Docker Desktop must be open)
+# Stop it:   docker compose down      (the data is kept in the volume)
+# Reset it:  docker compose down -v   (⚠️ deletes the data, then "up" rebuilds it)
+#
+# The passwords are NOT written here: Docker Compose reads them
+# automatically from the .env file in this same folder.
+# =====================================================================
+
+services:
+  mysql:
+    image: mysql:8.0                    # the "recipe": official MySQL version 8.0
+    container_name: bubblegum_db        # the name of my lunchbox
+    restart: unless-stopped             # turns on by itself when Docker opens (unless I stopped it)
+    ports:
+      - "${DB_PORT:-3306}:3306"         # my Mac's door 3306 → MySQL's door 3306 inside the box
+    environment:
+      TZ: Europe/Dublin                 # Irish time for created_at
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Please set DB_PASSWORD in the .env file}
+      MYSQL_DATABASE: ${DB_NAME:-bubblegum_shop}
+    volumes:
+      # the "drawer" where MySQL keeps the data, so it survives when the box is closed
+      - bubblegum_data:/var/lib/mysql
+      # MAGIC ✨: on the very FIRST start, MySQL runs every .sql file in this folder
+      # (in alphabetical order: schema.sql, then seed.sql), so the tables and the
+      # 7 products are created automatically. ":ro" = read-only.
+      - ./database:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4  # save every character (accents, emojis 💖)
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:                        # Docker checks every 10s if MySQL is really ready
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bubblegum_data:

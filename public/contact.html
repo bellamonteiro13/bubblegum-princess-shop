@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--Contact!-->
+<html lang="en">
+<head> <!-- HEAD: same as index.html (meta tags, Google Fonts and the link to style.css are explained there) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+   <title>Contact | Bubblegum Princess </title>
+</head>
+<body>
+  <header class="site-header"> <!-- HEADER + MENU: same as index.html (explained there) -->
+    <div class="container header-content">
+      <div class="logo">
+        <a href="index.html">&#10084; Bubblegum Princess<span> &#10084;</span></a>
+      </div>
+      <nav>
+        <ul class="menu-list">
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="closet.html">Shop</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main> <!-- MAIN: the contact form - only the NEW things on this page are commented -->
+    <div class="container">
+       <section class="window"> <!-- WINDOW: same retro window pattern as index.html (bar + body) -->
+        <div class="window-bar">
+          <span>contact_us.exe</span>
+          <span aria-hidden="true">─ ☐ ✕</span>
+          </div>
+          <div class="window-body">
+          <div class="window-header">
+            <h1>Send us a note!</h1>
+            <p>Buying, Selling, or just curious? We'd love to hear from you!</p>
+          </div>
+
+          
+
+        <!-- here im gonna officially start my forms -->
+          <form id="contactForm"> <!--it is like a envelope that holds the fields -->
+          <!-- just for context so i wont forget id= it is a unique name so the Javascript can find it later -->
+          <label for="name">Name</label> <!-- label is like a sticker that im gonna put w the things that i want the user to write-->
+          <input type="text" id="name"> <!-- a box to the user so he/she can write -->
+          <span class="error" id="nameError"></span> 
+          
+          <label for="phone">Phone</label>
+          <input type="text" id="phone">
+          <span class="error" id="phoneError"></span> 
+
+          <label for="email">Email</label>
+          <input type="email" id="email"> <!--a box for only emails! it is gonna show the keyboard w the @-->
+          <span class="error" id="emailError"></span> 
+
+          <label for="subject">Subject</label> <!-- here im giving the user options it can be buy,sell, other-->
+          <select id="subject"> <!--dropdown menu -->
+          <option value="">-- Choose one --</option> <!-- one option has to be empty so the javascript can tell when someone didnt choose -->
+          <option value="buying">Buying</option>
+          <option value="selling">Selling</option>
+          <option value="other">Other</option>
+          </select>
+          <span class="error" id="subjectError"></span> <!-- this is gonna be useful for my javascript later it is gonna show an error message-->
+
+          <label for="message">Message</label> <!-- this is the part of my site that im gonna let the user insert some message-->
+          <!-- it can be a question, a feeedback -->
+         <textarea id="message" rows="5"></textarea>
+          <!-- big box for bigger messages-->
+          <span class="error" id="messageError"></span>
+
+          <button type="submit" class="button">Send ♥</button> <!-- as i said before like a doorbell a button it is gonna send something this case its my form-->
+          <p id="formSuccess"></p> <!-- after my customer click the button submit im gonna show a message w/ thank you-->
+          </form>
+        </div>
+      </section>
+    </div>
+
+  </main>
+  <footer class="site-footer"> <!-- FOOTER: same as index.html (explained there) -->
+    <div class="container footer-content">
+    <p>&copy; 2026 Bubblegum Princess. All rights reserved.</p>
+    <p>A student project from CCT College Dublin</p>
+    </div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

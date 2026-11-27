@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--ABOUT!!!-->
+<html lang="en">
+<head> <!-- HEAD: same as index.html (meta tags, Google Fonts and the link to style.css are explained there) -->
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>About us | Bubblegum Princess </title>
+</head>
+<body>
+  <header class="site-header"> <!-- HEADER + MENU: same as index.html (explained there) -->
+    <div class="container header-content">
+      
+      <div class="logo">
+        <a href="index.html">&#10084; Bubblegum Princess<span> &#10084;</span></a>
+      </div> 
+
+      <nav>
+        <ul class="menu-list">
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="closet.html">Shop</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main> <!-- MAIN: our story (only the NEW things on this page are commented) -->
+    <div class="container">
+      <div class="window-header">
+        <h1>Our Story</h1>
+        <p>A tiny student thrift shop with a big crush on clothes that already have history</p>
+      </div>
+
+      <div class="two-columns">
+
+        <section class="window">
+          <div class="window-bar">
+          <span>our_story.txt</span>
+          <span aria-hidden="true">─ ☐ ✕</span>
+          </div>
+
+          <div class="window-body story-text"> <!-- elements can have two classes separated by a space-->
+            <h2>Second-hand, first choice.</h2>
+            <p>Bubblegum Princess was born from a dream I've always had: owning Cher's smart wardrobe from Clueless, where she could put together outfits in seconds without turning her room upside down. That 90s and 2000s world, with its pinks, its playful style and its old computer screens, inspired everything here, from the colours to the little retro windows on every page.</p>
+            <p> Instead of creating just another clothing website, I wanted a thrift shop where college students and friends who love the pop culture and aesthetic of the 90s and 2000s can both buy and sell pre-loved pieces.</p>
+            <p> We live in an extremely consumerist society that, most of the time, only cares about profit and the next trend. This makes us forget that fashion is also a place of history and symbolism.</p>
+            <p>The priority of this shop is to sell clothes at a fair price, since a lot of students are on a tight budget and don't have all the money in the world to buy expensive clothes.</p>
+            <p>While you are helping the planet by recycling instead of just throwing clothes away, you are also creating a new chapter for a vintage piece. This way, we can avoid waste and still reinvent something that was a success and still is today, while helping people express their own identity and personality.</p>
+          </div>
+            
+        </section>
+
+        <section class="window"> 
+          <div class="window-bar"> 
+            <span>then_and_now.jpg</span> 
+            <span aria-hidden="true">─ ☐ ✕</span> 
+          </div> 
+          <div class="window-body">
+            <div class="two-columns">
+
+              <!-- here im gonna insert some pictures of me and mom with the same dress-->
+              <figure> <!-- the frame - basically it is gonna put a photo and a label together-->
+                <img src="images/mommyandvovo.jpg" class="story-photo" alt="My grandma and my mum in the early 2000s wearing a red dress w white flowers">
+                <figcaption>My grandma and my mum, early 2000s</figcaption> <!-- the label under the photo-->
+              </figure>
+
+              <figure>
+                <img src="images/me.jpg" class="story-photo" alt="Me in 2024 wearing the same piece in Vatican, Italy.">
+                <figcaption>Me, 2024</figcaption>
+              </figure>
+
+            </div>
+            <p class="photo-text tagline">Same piece, a thousand stories. 💖</p>
+            <p class="photo-text">A lot of clothes have a story, and once they are not right for you anymore, they can become special to someone else. It doesn't have to be the end of the cycle just because the world is focused on fast fashion and keeps telling you to buy new clothes all the time. I inherited a lot of clothes from my mom, my aunt and my grandma, and they became very special to me.</p>
+          <!-- above i was having a lot of issues to organize the both <p> i wanted to centered the text so i had to create a class in CSS-->
+            </div>
+          
+        </section>
+
+      </div> 
+           
+          <div class="two-columns"> 
+            <section class="window"> 
+              <div class="window-bar">
+                <span>how_to_buy.exe</span>
+                <span aria-hidden="true">─ ☐ ✕</span> 
+              </div> 
+              
+              <div class="window-body"> 
+                <h2>How to buy</h2> 
+                <ol> <!-- ol is for ordered List: a list with numbers-->
+                   <li><strong>Browse the Closet:</strong> find your favourite piece and check the size, condition and price.</li> 
+                   <li><strong>Send us a message:</strong> use the Contact page and choose "Buying".</li> 
+                   <li><strong>Give it a new chapter:</strong> collect your piece, style it your way and wear it on repeat!</li> 
+                </ol> 
+                <!-- the strong makes text BOLD and tells screen readers that this is important-->
+              </div> 
+            </section> 
+            
+            <section class="window"> 
+              <div class="window-bar">
+                 <span>how_to_sell.exe</span> 
+                 <span aria-hidden="true">─ ☐ ✕</span>
+              </div> 
+              
+              <div class="window-body"> 
+                <h2>How to sell</h2> 
+                <ol>
+                   <li><strong>Pick your best pieces:</strong> clean, wearable clothes you'd happily pass to a friend.</li> 
+                   <li><strong>Send us the details:</strong> use the Contact page, choose "Selling" and tell us about the piece.</li> 
+                   <li><strong>Get paid:</strong> we agree a fair price and pay you when it finds a new home.</li> 
+                  </ol> 
+                </div>
+               </section> 
+              </div>
+        </div>
+  </main>
+  <footer class="site-footer"> <!-- FOOTER: same as index.html (explained there) -->
+    <div class="container footer-content">
+    <p>&copy; 2026 Bubblegum Princess. All rights reserved.</p>
+    <p>A student project from CCT College Dublin</p>
+    </div> 
+  </footer>
+
+</body>
+</html>

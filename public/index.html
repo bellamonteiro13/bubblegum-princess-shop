@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--HOME!!!-->
+<!-- some comments are directions to me cause i was studying html and making my site at the same time-->
+<!-- NOTE: the head, header, menu and footer are fully explained on THIS page; the other pages reuse the same code and just point back here -->
+<html lang="en">
+<head>  <!-- the head of my site -->
+  <meta charset="UTF-8"> <!--this is necessary to let the page show all the characters --> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--makes the page fit on phones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=VT323&display=swap" rel="stylesheet">
+<!-- above im copying some cute fonts from google fonts -->
+  <link rel="stylesheet" href="style.css">
+  <!-- link: connects me to another file;  -->
+  <!-- rel="stylesheet" means that this file that i want to connect is the style sheet  -->
+  <!-- href="style.css" the exact name of the file so the html can access the css-->
+   <title>Home | Bubblegum Princess </title> <!-- text on the browser tab -->
+</head>
+<body> <!-- it is the body of my project -->
+  <header class="site-header"> <!-- header is the top of my page; div is like a box that im gonna insert things-->
+    <div class="container header-content"> <!-- here i used a plain box so later i can style things easier w/ css -->
+      <div class="logo">
+        <a href="index.html">&#10084; Bubblegum Princess<span> &#10084;</span></a>
+      </div>
+      
+      <!-- <div class="logo">&#10084; Bubblegum Princess<span> &#10084;</span></div> name of my store w a styled heart -->
+      
+      <!-- span is a tiny box i used in case i want to style my heart symbol later-->
+      <nav> <!-- where im gonna place my menu with the links to my 04 pages, it helps me to always return to my homepage -->
+        <ul class="menu-list"> <!-- list of pages. my menu. i named my class as menu list so it is easier later to find it  -->
+          <!-- ul is a list of things, li is each item-->
+          <li><a href="index.html">Homepage</a></li> <!-- href is the address where the link takes me -->
+          <li><a href="closet.html">Shop</a></li> <!-- an <a> is like an anchor: a link to a place-->
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main> <!-- it is like the dress of my body, cute outfits are gonna be place here -->
+    <div class="container"> <!-- analogy of the tray we gonna keep it centred my whole site-->
+      <!-- i reused my class container this way i can centred my content the same way i did before w/ the header -->
+      <section class="window hero"> <!-- here it goes my box that it is gonna look like an old computer window-->
+        <!-- its the whole 2000 computer vibes  -->
+       <div class="window-bar"> <!-- the title of my bar -->
+        <span>welcome.exe</span> <!-- the name of my window i want to keep the youth 2000s kids aesthetic-->
+        <span aria-hidden="true">─ ☐ ✕</span> <!-- make the screen readers ignore the symbols that i put just for decorations-->
+        <!-- important for blind people; accessibility necessity -->
+        </div>
+        <div class="window-body"> <!-- the part where it goes my actual content hahah a whole preparation just for that!-->
+        <h1>&#10084; Bubblegum Princess &#10084;</h1>
+        <p>Every piece deserves a second chapter.</p>
+        <p>Student-friendly vintage finds and pre-loved favourites, ready for their next adventure.</p>
+        <a href="closet.html" class="button">Shop now</a> <!--a href- guides me to my shop page -->
+        <!-- class=button - a tag to CSS to make this button work for me! -->
+        </div>
+      </section>
+
+      <!-- About Us-->
+      <section class="window">
+        <div class="window-bar">
+        <span>about_us.txt</span>
+        <span aria-hidden="true">─ ☐ ✕</span> 
+        </div>
+        <div class="window-body story-text">
+        <h2>Cute Clothes. Kinder prices. Less waste.</h2>
+        <p>The world keeps telling us to buy new clothes all the time. We believe fashion is also about history and identity, so we give vintage pieces a second chapter, at prices that fit a student budget.</p>
+        <a href="about.html">Read our full story →</a>
+        </div>
+      </section>
+
+       <!-- Fresh in the Closet! -->
+      <section class="window">
+        <div class="window-bar">
+          <span>Fresh_in_the_Closet</span>
+        <span aria-hidden="true">─ ☐ ✕</span>
+       </div>
+      <div class="window-body">
+      <h2>Fresh in the Closet</h2>
+      <p>Three new favourites, freshly checked and ready to rewear.</p>
+
+      <div class="card-grid"> <!-- the shelf tha hold all my cards in a row-->
+
+       <article class="card">
+          <img src="images/item1.jpg" alt="girl with a cute pink crop top and a blue skirt from 2000s">
+          <h3>Bubblegum Cropped Baby Tee & Denim Y2K Mini Skirt</h3>
+          <p>Size: M</p>
+          <p class="price">€18</p>
+        </article>
+
+        <article class="card"> <!--one price tag per card -->
+          <img src="images/item2.jpg" alt="white cropped tank with a small red star and a brown low-rise mini skirt"> <!-- where the picture is i also put a description for accessibility purposes -->
+          <h3>Cropped Star and Caramel Skirt</h3>
+          <p>Size: M</p>
+          <p class="price">Top €12 - €22</p>
+        </article>
+
+        <article class="card">
+          <img src="images/item4.jpg" alt="Long-sleeve cropped in blue, white and black plaid pattern">
+          <h3>Plaid Dream Crop</h3>
+          <p>Size: S</p>
+          <p class="price">€14</p>
+        </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sell with Us!-->
+<section class="window">
+  <div class="window-bar">
+    <span>sell_with_us.com</span>
+    <span aria-hidden="true">─ ☐ ✕</span>
+  </div>
+  <div class="window-body">
+    <h2>Got clothes with a story?</h2>
+    <p>Clear some closet space, earn extra cash and help another student find their new favourite outfit.</p>
+    <a href="contact.html" class="button">Sell with us</a>
+  </div>
+</section>
+
+    </div>
+  </main>
+  <footer class="site-footer"> <!--thats the footer of my page -->
+    <div class="container footer-content"> <!-- basically a box w 02 name tags the container is to be centered --> 
+    <!-- and the second box is to put texts side by side --> 
+    <p>&copy; 2026 Bubblegum Princess. All rights reserved.</p> <!-- &copy; is the code that shows the © symbol --> 
+    <p>A student project from CCT College Dublin</p>
+    </div> <!-- this closes my box for the footer-->
+  </footer> <!-- closes my footer  --> 
+
+</body>
+</html>

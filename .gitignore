@@ -1,0 +1,16 @@
+# things that should NEVER go to GitHub
+
+# the downloaded packages (huge! anyone can get them back with "npm install")
+node_modules/
+
+# my secret settings (database password)
+.env
+
+# hidden files the Mac creates by itself
+.DS_Store
+
+# the assignment brief (it's the college's document, not my code)
+*.docx
+
+# Claude app settings (not part of the project)
+.claude/

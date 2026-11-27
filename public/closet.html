@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--SHOOOOP!!!-->
+<html lang="en">
+<head> <!-- HEAD: same as index.html (meta tags, Google Fonts and the link to style.css are explained there) -->
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Shop | Bubblegum Princess </title>
+</head>
+<body>
+  <header class="site-header"> <!-- HEADER + MENU: same as index.html (explained there) -->
+    <div class="container header-content">
+      <div class="logo">
+        <a href="index.html">&#10084; Bubblegum Princess<span> &#10084;</span></a>
+      </div>
+
+      <nav>
+        <ul class="menu-list">
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="closet.html">Shop</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main> <!-- MAIN: the shop catalogue - only the NEW things on this page are commented -->
+    <div class="container">
+      <section class="window"> <!-- WINDOW: same retro window pattern as index.html (bar + body) -->
+        <div class="window-bar">
+          <span>closet_catalogue.exe</span>
+          <span aria-hidden="true">─ ☐ ✕</span>
+        </div>
+        <div class="window-body">
+          <div class="window-header">
+            <h1>The Closet</h1>
+            <p>Pre-loved picks for lectures, late nights, and everything in between.</p>
+         </div>
+         <!-- the cards are NOT written here anymore! 🪄
+              products.js asks the server for the products (which come from MySQL)
+              and builds one card for each product inside this empty shelf -->
+         <p id="productsMessage" class="info-message">Loading the closet... 👗</p> <!-- shows "loading" or an error -->
+         <div class="card-grid" id="productGrid"></div> <!-- id = so JavaScript can find this shelf -->
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"> <!-- FOOTER: same as index.html (explained there) -->
+    <div class="container footer-content">
+    <p>&copy; 2026 Bubblegum Princess. All rights reserved.</p>
+    <p>A student project from CCT College Dublin</p>
+    </div>
+  </footer>
+<script src="products.js"></script> <!-- the JS that fills the shelf with products -->
+</body>
+</html>

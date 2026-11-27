@@ -1,0 +1,293 @@
+* {
+  margin: 0; /* space out of the box*/
+  padding: 0; /* space inside of the box */
+  box-sizing: border-box; /*i had to include this after one of my boxes in forms stay bigger than the actual window*/
+  /* makes width include padding and border - dont overflow the window*/
+}
+
+a {
+  color: #3B1F3A; /* the text becomes plum hehehe*/ 
+  text-decoration: none;
+}
+
+a:hover {
+  color: #E94FA3; /*the color when the mouse is on it*/
+  text-decoration: underline ;
+}
+
+/* HEADER */
+.site-header {
+  background: #FFF6E5; /* the name background is a short version of background-color - both work*/
+  border-bottom: 6px solid #FFE66D; /* defining my line here - 6px its how thin the line will be*/
+  /* solid it means its a full line, not dashed or doted */
+  /* im including a cute border here that i want only on the bottom like a ribbon under the header hahah */
+}
+
+/* DIV CONTAINER */
+.container {
+  max-width: 1000px; /* it helps to stop it getting too wide on big screens - better to read */
+  margin: 0 auto; /*it centers my box*/
+}
+
+/* HEADER - CONTENT */
+.header-content {
+  display: flex; /*puts my logo and menu side by side*/
+  justify-content: space-between; /* this is gonna put my logo on the left and my menu on the right */
+  /* w/ a space between its more organized :) */
+  align-items: center; /*organizing everyone to be in the same height and in the middle*/
+  height: 60px; /*again just organizing the height of the bar*/
+}
+
+/* BODY */
+body { /* styling my background*/
+  background-color: #F4B8D9; /* pink backgroung for my page*/
+  color: #3B1F3A; /* color for the text*/
+  font-family: "Nunito", sans-serif; /*main font for the site*/
+}
+
+/* FOOTER */
+.site-footer { /*as i did before w/ the header and the body here im gonna insert instructions for my footer*/
+  background-color: #C4A7E3; /*my bar is a beautiful lilac to bring some contrast w the pink*/
+  padding: 20px 0; /* it gives directions to the bar so 20px on top and bottom, 0 on the side*/
+  /*this way my text doesnt touch the edges*/
+  margin-top: 40px; /*necessary so the footer would be away from the content above*/
+}
+
+.footer-content {
+  display: flex; /*texts are going to stand side by side not one on the top of the other better for displaying*/
+  justify-content: space-between; /*first text on the left second on the right*/
+  font-size: 14px; /*here i put a small size for the letter because it is just a footnote*/
+}
+
+/* MENU LIST */
+
+.menu-list {
+  display: flex; /*the menu is gonna be side by side not in a pile*/
+  list-style: none; /*no bullet dots please hahah*/
+  gap: 12px; /*this gives 12 pixels of space between the link so they not gonna be so close*/
+}
+
+.menu-list a { /*a- is like every link (a) that lives inside the menu-list*/
+  /* the space between them means inside!!! */
+  /*i used this because this way i can change just the menus links NOT other links tha i could include later on my page */
+  color: #3B1F3A; /* the text becomes plum hehehe*/ 
+  text-decoration: none; /*removes the underline i dont want them here!*/
+
+}
+
+/* MENU LIST - HOVER */
+
+.menu-list a:hover { /*this one is magical! when the mouse is on top of it it is gonna change the color */
+  color: #E94FA3; /*the color when the mouse is on it*/
+  text-decoration: underline ; /*another effect it is gonna underline the words*/
+}
+
+/* WINDOW */
+
+.window {
+  background-color: #FFF6E5; /*color of my window*/
+  border: 2px solid #3B1F3A; /*attention css there is a frame around 2px on 4 sides, full line and the color */
+  box-shadow: 6px 6px 0 #3B1F3A; /* adding some details i decided to put a shadow the number 6px is directing the shadow*/
+  /* that means 6px to the right and 6px down 0 for no blur  */
+  /* to keep a legit sharp and retro shadow exactly like the ones from the 2000s*/
+  margin-top: 40px; /* i need to have some space above the window so they wouldn't be glued to the header */
+
+}
+ /* WINDOW HEADER */
+.window-header { /*Space above and below the title so i dont have to use the <br> good for better practice*/
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* WINDOW BAR */
+
+.window-bar {
+  display: flex; /*name on the left*/
+  justify-content: space-between; /*the symbols that i inserted on the right; side by side*/
+  background-color: #F4B8D9;/* color of my pinky baaar :) */
+  border-bottom: 2px solid #3B1F3A;/* just a line separating the bar from the body*/
+  padding: 4px 10px; /*like a small cushion inside; 4 px - top/bottom and 10px-left/right*/
+  font-family: "VT323", monospace; /*the font that i picked from google its like a computer font!*/
+  /* monospace is a backup plan, if there is any internet problems or else the browser will display any font "similar"<3 */
+  font-size: 19px; /*size of the window title text*/
+}
+
+
+ /* WINDOW BODY */
+ .window-body {
+  padding: 30px; /*size of my big cushion so it wont touch the frame */
+ }
+
+ /* BOTH are link rules:*/
+.window-body a { /* to colouring the links to plum inside the site*/
+  color: #3B1F3A;
+}
+.window-body a.button{ /* this is gonna keep my buttons cream and not plum*/
+  color: #FFF6E5;
+}
+
+ /* WINDOW HERO */
+.hero {
+  text-align: center; /*puts everything in the center of my pretty box */
+}
+
+ /*BUTTON*/
+.button {
+  display: inline-block; /*this makes my button look like a box w/padding,margin*/
+  background-color: #B8256F;/* color of my lovely pink button*/
+  color: #FFF6E5; /*the color of the text*/
+  padding: 10px 24px; /*again like a cushion inside w/dimensions so it looks like a big clickable button slayy*/
+  border: 2px solid #3B1F3A; /* same frame w use for the windows*/
+  box-shadow: 4px 4px 0 #3B1F3A; /*i want to keep the design of the window but smaller*/
+  text-decoration: none; /*no underline please! its a link*/
+  font-family: "VT323", monospace; /*my lovely pixel font*/
+  font-size: 22px; /*i made it bigger cause this font its naturally small*/
+  margin-top: 16px; /*just some space above, so it wouldnt be stick w/ the text*/
+}
+
+/* LABEL FORMS */
+label { /* every sticker gets its own line*/
+  display: block; /* each label goes on its own line*/
+  margin-top: 16px; /*its gives space between the fields!*/
+  margin-bottom: 6px; /*mind the GAP! that is a small gap before the box*/
+  font-weight: bold; /* visually bold labels are easy to read*/
+}
+
+/* FORMS */
+input, /* i put all of them together cause its the same rules for all of them*/
+select,
+textarea {
+  display: block; 
+  width: 100%; /*makes the box fit the whole window*/
+  padding: 8px;  /*makes the text dont touch edges */
+  border: 2px solid #3B1F3A;
+  font-family: "Nunito", sans-serif; /*usually forms use a different font by default*/
+  font-size: 16px; /*so here im telling like hey please use nunito in this size for the whole thing*/
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ERROR FORMS */
+
+.error { /* style in case for something is wrong*/
+  display: block;
+  color: #B8256F; /* i put deep pink to highlight the errors*/
+  font-size: 14px;
+}
+
+/* CARDS */
+
+.card-grid { /*it is like one of my shelft*/
+  display: grid; /*turns my shelft into a grid, with neat compartments*/
+  grid-template-columns: repeat(3, 1fr); /*3 equal columns*/
+  gap: 20px; /* space between the cards*/
+  margin-top: 20px; /*space on the top of my shelf*/
+}
+
+.card { /*here im gonna insert cards to display my products */
+  /*each product card reuses my window style:white background, plum frame and a smaller retro shadow*/
+  background-color: #FFFFFF;
+  border: 2px solid #3B1F3A;
+  box-shadow: 4px 4px 0 #3B1F3A;
+  padding: 12px;
+}
+
+.card img { /*my photos inside the card*/
+  width: 100%; /*the photos will fill the cards*/
+  height: 340px; /*all the photos are the same height so the design will be the same */
+  object-fit: cover; /** this is amazing it is gonna crop the photo properly so i dont have to reduce one by one*/
+  border: 2px solid #3B1F3A;
+}
+
+/* PRICE */
+.price { /*the color of my prices so i will have a contrast */
+  color: #B8256F;
+  font-weight: bold; /* makes the price stand out*/
+}
+
+/* PHOTOS BEING CUT */
+.show-top{ /*for the photos that were getting cut in my website */
+  object-position: top; /*this keeps the TOP of the photo visible*/
+}
+
+/* TWO COLUMNS  */
+.two-columns { /*same idea that i used for my .card-grid*/
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* this means 2 equal columns */
+  gap: 24px; /* the space between the two windows */
+}
+
+/*ORGANIZING TWO PICTURES*/
+.story-photo { /* my two "then and now" photos on the About Page*/
+  width: 100%; /* the photo fill its column*/
+  height: 300px; /*this makes the both photos stay w the same size even the old one that i put*/
+  object-fit: cover; /*also makes the photo fits the whole space */
+  border: 2px solid #3B1F3A; /*same plum frame for my windows and cards - keep consistent*/
+}
+
+/* CAPTIONS TO MY IMAGES */
+figcaption { /*with my pixel font so it would look like a the date stamp from an old camera */
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 6px;
+
+}
+ol {
+  padding-left: 20px; /* so i had to insert this here cause in the top i have a rule for padding 0 */
+  /* but the problem is this also removed the space where my numbers live,making them disappear or go outside the box */
+  /* this will give their space back without changing my rule in the others pages */
+}
+
+/* SPACING AND ORGANIZING */
+
+.photo-text { /*only for the text under my photos: centred and w/some air above*/
+  text-align: center; 
+  margin-top: 30px;
+}
+
+.tagline { /* a SECOND class for "Same Piece, a thousand stories"*/
+  /*an element can have two classes: photo-text centers it, tagline gives the pixel cute font*/
+  font-family: "VT323", monospace; /*same pixel font as my captions and windows*/
+  font-size: 24px; /*i put a little bigger cause the font it is naturally small*/
+}
+
+.story-text p { /*this is like for every p that lives inside the .story-text do this*/
+  margin-top: 14px; /*it is gonna give this space between the paragraphs; so i wont have to use <br> all the time*/
+} /*also spacing is a CSS's job*/
+
+.story-text h2 { /*only the title inside my story window */
+  margin-bottom: 16px; /* my reset removes all margins, so the title was always stuck with the first paragraph*/
+}
+/* ===== CA2: PRODUCT CARDS BUILT BY JAVASCRIPT ===== */
+.card h3 { /* product name */
+  margin-top: 10px;
+}
+
+.card .description { /* the new description that comes from the database */
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4; /* a bit of air between the lines, easier to read */
+}
+
+.card .details { /* size + condition in one small line */
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.8; /* a little lighter, it's extra info */
+}
+
+.card .price {
+  margin-top: 8px;
+}
+
+/* messages like "Loading the closet..." or an error */
+.info-message {
+  margin-top: 10px;
+}
+
+.error-message { /* when something goes wrong, make it impossible to miss */
+  color: #B8256F;
+  font-weight: bold;
+}
