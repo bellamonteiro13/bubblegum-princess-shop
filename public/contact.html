@@ -46,7 +46,12 @@
           
 
         <!-- here im gonna officially start my forms -->
-          <form id="contactForm"> <!--it is like a envelope that holds the fields -->
+          <!-- CA2: the big summary box at the top (errors in pink, success in green), same as register/login
+               role="alert" = screen readers read it out loud as soon as it changes -->
+          <div id="formSummary" class="form-summary" role="alert" hidden></div>
+
+          <form id="contactForm" novalidate> <!--it is like a envelope that holds the fields -->
+          <!-- CA2: novalidate = switch off the browser's own pop-ups, so MY JavaScript errors always show -->
           <!-- just for context so i wont forget id= it is a unique name so the Javascript can find it later -->
           <label for="name">Name</label> <!-- label is like a sticker that im gonna put w the things that i want the user to write-->
           <input type="text" id="name"> <!-- a box to the user so he/she can write -->
@@ -76,7 +81,6 @@
           <span class="error" id="messageError"></span>
 
           <button type="submit" class="button">Send ♥</button> <!-- as i said before like a doorbell a button it is gonna send something this case its my form-->
-          <p id="formSuccess"></p> <!-- after my customer click the button submit im gonna show a message w/ thank you-->
           </form>
         </div>
       </section>

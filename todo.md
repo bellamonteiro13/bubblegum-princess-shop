@@ -11,7 +11,7 @@
 - [ ] **Video max 6:00**: CA1 was too long. Use a script and a timer, aim for about 5:40.
 - [ ] **Layout and colours need improvement**: a calmer palette, better contrast, cleaner spacing (Phase 7).
 - [ ] **More comments in my JavaScript**: every function and route gets a clear "what + why" comment.
-- [ ] **Validation must be impossible to miss**: red border + error message + a summary/alert, validate on the server too, and SHOW a wrong input in the video.
+- [x] **Validation must be impossible to miss**: red border + error message + a summary/alert, validate on the server too, and SHOW a wrong input in the video.
 - [x] Multimedia was good → keep the images and photos.
 
 ---
@@ -91,9 +91,9 @@
 - [x] Make it **responsive**: `@media` at 1040px (side padding), 900px (2 columns, header stacks, menu wraps, About 1 column) and 600px (1 column, smaller padding, basket rows, footer stacks) — tested on phone 375px + tablet 768px, no sideways scroll 🎯 *What makes a site responsive? viewport meta + @media + flexible grid*
 - [ ] 📝 Improve the colours: a calmer background, keep pink as an accent, check text contrast (WCAG checker) 🎯 *Why these colours?*
 - [ ] 📝 Improve the layout: consistent spacing, aligned cards, a clear menu with Basket + Login
-- [ ] 📝 Contact form: add the same visible error style as register/login
+- [x] 📝 Contact form: add the same visible error style as register/login (red borders + summary box + alert() pop-up listing every problem + success pop-up + novalidate + email format + accents in names)
 - [ ] Check accessibility: `alt` text, labels on every input, semantic tags 🎯
-- [ ] Contact page: keep the CA1 validation working
+- [x] Contact page: keep the CA1 validation working (my CA1 logic + comments kept, new parts marked `// CA2:`)
 - [ ] Test everything: register → login → browse → add/remove → checkout 💾
 
 ## Phase 8: Hand-in 📦
