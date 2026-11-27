@@ -1,6 +1,6 @@
 // =====================================================================
 // reset-db.js : puts the database back to the START, for testing
-// - deletes ALL users (so I can register the same email again)
+// - deletes ALL orders and users (so I can register the same email again)
 // - re-runs database/seed.sql (the 7 products go back to how they were)
 //
 // Run it with:  npm run reset-db
@@ -29,9 +29,14 @@ async function resetDatabase() {
   });
 
   try {
-    // 1) empty the users table (TRUNCATE = delete every row + restart the id at 1)
-    await connection.query("TRUNCATE TABLE users");
-    console.log("users table emptied");
+    // 1) empty the orders and users tables (TRUNCATE = delete every row + restart the id at 1)
+    // the tables are linked with FOREIGN KEYs, so we switch the check off for a moment
+    await connection.query(
+      "SET FOREIGN_KEY_CHECKS = 0; " +
+      "TRUNCATE TABLE order_items; TRUNCATE TABLE orders; TRUNCATE TABLE users; " +
+      "SET FOREIGN_KEY_CHECKS = 1;"
+    );
+    console.log("orders and users tables emptied");
 
     // 2) read seed.sql as text and run it (it empties products and inserts the 7 again)
     const seedFile = path.join(__dirname, "..", "database", "seed.sql");

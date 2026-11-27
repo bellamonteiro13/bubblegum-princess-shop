@@ -10,7 +10,11 @@ USE bubblegum_shop;
 
 -- empty the products table first, so running this file twice
 -- doesn't create the same clothes twice (TRUNCATE also restarts the id at 1)
+-- order_items points to products (a FOREIGN KEY), and MySQL refuses to TRUNCATE a
+-- table that others point to. So we switch the check off for a moment, then back on.
+SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE products;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- INSERT INTO = "write new rows in this table"
 -- (the list of columns) VALUES (the data, in the SAME order as the columns)

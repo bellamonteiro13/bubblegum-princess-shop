@@ -6,6 +6,7 @@
 const basketList = document.getElementById("basketList");
 const basketTotal = document.getElementById("basketTotal");
 const emptyBasket = document.getElementById("emptyBasket");
+const checkoutArea = document.getElementById("checkoutArea");
 
 // renderBasket: (re)draws the whole list + total
 // we call it when the page opens AND every time something is removed
@@ -17,9 +18,11 @@ function renderBasket() {
   if (basket.length === 0) {
     emptyBasket.hidden = false;
     basketTotal.textContent = "";
+    checkoutArea.hidden = true; // nothing to check out
     return;
   }
   emptyBasket.hidden = true;
+  checkoutArea.hidden = false; // show the "Go to checkout" button
 
   // one row for each item
   basket.forEach(function (item) {

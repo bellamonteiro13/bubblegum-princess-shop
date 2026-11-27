@@ -42,7 +42,34 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 
--- STEP 5: check it worked
-SHOW TABLES;      -- should list: products, users
-DESCRIBE users;    -- shows the columns of users
-DESCRIBE products; -- shows the columns of products
+-- STEP 5: the ORDERS table (one row = one order placed at checkout)
+CREATE TABLE IF NOT EXISTS orders (
+  id         INT AUTO_INCREMENT PRIMARY KEY,   -- the order number
+  user_id    INT,                              -- WHO bought it (the id from the users table)
+  total      DECIMAL(8,2) NOT NULL,            -- the total, calculated by the SERVER
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  -- FOREIGN KEY = a link to another table: user_id must be an id that exists in users.
+  -- ON DELETE SET NULL = if that user is deleted, keep the order but forget who it was
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+
+-- STEP 6: the ORDER_ITEMS table (which products are inside each order)
+-- one order can have MANY products, so they get their own table (one row per product)
+CREATE TABLE IF NOT EXISTS order_items (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  order_id   INT NOT NULL,                     -- which order this line belongs to
+  product_id INT NOT NULL,                     -- which product was bought
+  price      DECIMAL(6,2) NOT NULL,            -- the price ON THE DAY of the order (prices can change later)
+  -- ON DELETE CASCADE = if an order is deleted, its lines are deleted too
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+
+-- STEP 7: check it worked
+SHOW TABLES;         -- should list: order_items, orders, products, users
+DESCRIBE users;       -- shows the columns of users
+DESCRIBE products;    -- shows the columns of products
+DESCRIBE orders;      -- shows the columns of orders
+DESCRIBE order_items; -- shows the columns of order_items

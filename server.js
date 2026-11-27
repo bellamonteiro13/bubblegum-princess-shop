@@ -136,7 +136,7 @@ app.post("/api/register", async (req, res) => {
     );
 
     // 201 = "Created": a new thing (the account) was created
-    res.status(201).json({ message: `Welcome, ${cleanName}! Your account was created.` });
+    res.status(201).json({ message: `Welcome, ${cleanName}! Your account was created. 💖` });
   } catch (error) {
     console.error("Register error:", error.message);
     res.status(500).json({ message: "Sorry, something went wrong. Please try again later." });
@@ -191,6 +191,102 @@ app.post("/api/login", async (req, res) => {
   } catch (error) {
     console.error("Login error:", error.message);
     res.status(500).json({ message: "Sorry, something went wrong. Please try again later." });
+  }
+});
+
+// ---------------------------------------------------------------------
+// CHECKOUT (simulated: no real payment, as the brief says)
+// ---------------------------------------------------------------------
+
+// POST /api/orders : saves an order in the database and sends back a confirmation
+// the browser sends: { userId: 1, productIds: [1, 4, 6] }
+app.post("/api/orders", async (req, res) => {
+  const { userId, productIds } = req.body || {};
+
+  // 1) validate: we need a list with at least one product id (whole numbers only)
+  const isValidList =
+    Array.isArray(productIds) &&
+    productIds.length > 0 &&
+    productIds.every(function (id) { return Number.isInteger(id) && id > 0; });
+
+  if (!isValidList) {
+    return res.status(400).json({ message: "Your basket is empty or invalid." });
+  }
+
+  // new Set removes duplicates (each pre-loved piece is one-of-a-kind)
+  const uniqueIds = [...new Set(productIds)];
+
+  // getConnection = borrow ONE line from the pool, because a TRANSACTION
+  // needs all its commands to go through the same connection
+  let connection;
+  try {
+    connection = await db.getConnection();
+
+    // 2) read the REAL prices from the database.
+    // We never trust prices sent by the browser: anyone could edit localStorage
+    // and make a €24 item cost €0.01. The server always calculates the total.
+    // "IN (?)" + an array = mysql2 turns it into IN (1, 4, 6) safely
+    const [products] = await connection.query(
+      "SELECT id, price FROM products WHERE id IN (?)",
+      [uniqueIds]
+    );
+    if (products.length !== uniqueIds.length) {
+      return res.status(400).json({ message: "Some items in your basket are no longer available." });
+    }
+    const total = products.reduce(function (sum, product) {
+      return sum + Number(product.price);
+    }, 0);
+
+    // 3) check the user really exists (or save the order without a user)
+    let buyerId = null;
+    if (Number.isInteger(userId)) {
+      const [users] = await connection.query("SELECT id FROM users WHERE id = ?", [userId]);
+      if (users.length > 0) {
+        buyerId = userId;
+      }
+    }
+
+    // 4) TRANSACTION = "all or nothing". We save the order AND its items together:
+    // if anything fails in the middle, ROLLBACK undoes everything, so we never
+    // end up with an order that has no items.
+    await connection.beginTransaction();
+
+    const [orderResult] = await connection.query(
+      "INSERT INTO orders (user_id, total) VALUES (?, ?)",
+      [buyerId, total]
+    );
+    const orderId = orderResult.insertId; // the new order number MySQL just created
+
+    // one row per product: [[orderId, productId, price], [orderId, productId, price], ...]
+    // "VALUES ?" + a list of lists = mysql2 inserts all the rows in one command
+    const itemRows = products.map(function (product) {
+      return [orderId, product.id, product.price];
+    });
+    await connection.query(
+      "INSERT INTO order_items (order_id, product_id, price) VALUES ?",
+      [itemRows]
+    );
+
+    await connection.commit(); // COMMIT = "save it all for real"
+
+    // 201 = Created: the order exists now
+    res.status(201).json({
+      message: "Your order has been placed!",
+      orderId: orderId,
+      total: total
+    });
+  } catch (error) {
+    // something failed: undo the half-finished order (if a transaction had started)
+    if (connection) {
+      await connection.rollback().catch(function () {});
+    }
+    console.error("Order error:", error.message);
+    res.status(500).json({ message: "Sorry, we couldn't place your order. Please try again." });
+  } finally {
+    // always give the connection back to the pool
+    if (connection) {
+      connection.release();
+    }
   }
 });
 

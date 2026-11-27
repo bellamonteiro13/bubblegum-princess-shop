@@ -81,10 +81,10 @@
 - [x] Basket counter in the menu (e.g. "Basket (2)") on every page 💾
 
 ## Phase 6: Checkout ✅ (10 marks, with the frontend)
-- [ ] Create `checkout.html`: show the items + total
-- [ ] "Place order" button → confirmation message ("Order placed! 🎉")
-- [ ] Empty the basket after the order
-- [ ] (Bonus) Save the order in the DB with `POST /api/orders` — extra proof of an INSERT 💾
+- [x] Create `checkout.html` + `checkout.js`: show the items + total (login needed first, `login.html?next=checkout.html` comes back)
+- [x] "Place order" button → confirmation message ("Thank you, Name! Your order #N has been placed...")
+- [x] Empty the basket after the order
+- [x] (Bonus) Save the order in the DB with `POST /api/orders` → tables `orders` + `order_items` (FOREIGN KEYs, TRANSACTION, server recalculates the total) 🎯 *Why does the server calculate the total? What is a transaction?* 💾
 
 ## Phase 7: Frontend polish 💅
 - [ ] Add the new pages to the menu on every page (Basket, Login/Register)

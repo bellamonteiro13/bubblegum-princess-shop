@@ -77,11 +77,16 @@ loginForm.addEventListener("submit", async function (event) {
       // (we save only id, name and email: NEVER the password)
       localStorage.setItem("currentUser", JSON.stringify(result.user));
 
-      showSummary(result.message + " Taking you to the closet...", "success");
+      showSummary(result.message + " Taking you back to the shop...", "success");
 
       // wait 1.5 seconds so the user can read the message, then go to the shop
+      // where to go next: back to checkout if the user came from there
+      // (login.html?next=checkout.html), otherwise the closet.
+      // We only allow pages we know, so nobody can send users to a strange website.
+      const next = new URLSearchParams(window.location.search).get("next");
+      const destination = next === "checkout.html" ? "checkout.html" : "closet.html";
       setTimeout(function () {
-        window.location.href = "closet.html";
+        window.location.href = destination;
       }, 1500);
     } else {
       // 400 = missing data, 401 = wrong email or password

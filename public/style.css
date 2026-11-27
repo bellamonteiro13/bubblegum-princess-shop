@@ -437,3 +437,44 @@ ol {
 #productGrid .price {
   margin-bottom: 12px; /* a little space between the price and the button */
 }
+
+/* ===== CA2: CHECKOUT ===== */
+.checkout-area { /* the "Go to checkout" button under the basket total */
+  text-align: right;
+}
+
+.checkout-message { /* "please log in" / "basket is empty" boxes */
+  text-align: center;
+  padding: 10px 0;
+}
+
+.checkout-list {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.checkout-list li { /* name on the left, price on the right */
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 2px dashed #C4A7E3;
+}
+
+.order-confirmation { /* the big "Thank you!" box */
+  padding: 20px;
+  border: 2px solid #3B1F3A;
+  box-shadow: 4px 4px 0 #3B1F3A;
+  background-color: #D8F5E3;
+  color: #14532D;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+/* ===== CA2: make the "hidden" attribute always win =====
+   Some classes (like .error from CA1) set display: block, which made
+   hidden boxes show up anyway. This rule says: hidden means hidden. */
+[hidden] {
+  display: none !important;
+}
