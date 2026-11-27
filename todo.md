@@ -57,7 +57,7 @@
 - [x] "Add to basket" button on each card (becomes "In your basket ✓")
 - [ ] Small fix: item7 photo crops the head → keep the top of photos visible (CA1 `show-top`)
 - [ ] (Bonus) Home page "Fresh in the Closet" also loaded from the DB 💾
-- [ ] (Polish, Phase 7) Last row has 1 lonely card (7 products) → either add 2 products (9 = 3×3, needs photos + Harvard refs) or centre the last row with CSS
+- [x] (Polish) Last row had 1 lonely card → centred with flexbox (`justify-content: center` on `#productGrid` only) 🎯 *Grid vs Flexbox?*
 
 ## Phase 4: Register and login 🔐 (15 marks)
 - [x] Create `register.html` with a form (Full Name, Email, Password, Repeat Password — nothing else!)

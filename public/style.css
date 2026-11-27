@@ -571,3 +571,35 @@ img {
     gap: 6px;
   }
 }
+
+/* =====================================================================
+   CA2: CENTRE THE LAST ROW OF THE CLOSET
+   With 7 products in 3 columns, the 7th card was alone on the LEFT.
+   A grid always fills from the left, so for the closet shelf only
+   (#productGrid) I switch to FLEXBOX, which can centre a row that isn't full.
+   ===================================================================== */
+#productGrid {
+  display: flex;
+  flex-wrap: wrap;          /* when a row is full, the next card goes to a new row */
+  justify-content: center;  /* any row that isn't full sits in the MIDDLE */
+  gap: 20px;                /* same space as before */
+}
+
+#productGrid .card {
+  /* 3 cards per row: (the full width - the 2 gaps of 20px) divided by 3 */
+  width: calc((100% - 40px) / 3);
+}
+
+/* tablets: 2 cards per row (one 20px gap between them) */
+@media (max-width: 900px) {
+  #productGrid .card {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+/* phones: 1 card per row, full width */
+@media (max-width: 600px) {
+  #productGrid .card {
+    width: 100%;
+  }
+}
