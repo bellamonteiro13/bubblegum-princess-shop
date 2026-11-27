@@ -27,7 +27,9 @@
 - [ ] Remember: **open Docker Desktop** before running the project (the container restarts by itself) 🎯 *How do you start your database?*
 - [x] Create the project with `npm init` and install Express (+ mysql2, dotenv) 🎯 *What is `package.json`? What is npm?*
 - [x] Create a `.gitignore` (node_modules, .env, .DS_Store, .docx) + `git init` 🎯 *Why is .env not on GitHub?*
-- [ ] Create the GitHub repo, share it with `tahmed1986`, first commit 💾
+- [x] Create the GitHub repo + first commit pushed ✅ (github.com/bellamonteiro13/bubblegum-princess-shop)
+- [x] Give `tahmed1986` access (Settings → Collaborators) → invite pending ⏳ (27 Nov)
+- [ ] (Optional) Make the repo Private 🔒 — still Public
 
 ## Phase 1: The server (Node.js + Express) 🧑‍🍳 (20 marks)
 - [x] Create `server.js` that starts Express on port 3000 🎯 *What does Express do? What is middleware?*
@@ -57,15 +59,16 @@
 - [ ] (Bonus) Home page "Fresh in the Closet" also loaded from the DB 💾
 
 ## Phase 4: Register and login 🔐 (15 marks)
-- [ ] Create `register.html` with a form (name, email, password, confirm password)
+- [x] Create `register.html` with a form (Full Name, Email, Password, Repeat Password — nothing else!)
+- [x] Reset file for testing: `npm run reset-db` (empties users + re-seeds products) 🔄
 - [ ] Create `login.html` with a form (email, password)
 - [ ] Frontend validation in JS (empty fields, email format, password length, passwords match) — reuse CA1 logic!
-- [ ] Install `bcrypt` and hash passwords before saving 🎯 *What is hashing? Why not save the real password?*
-- [ ] Route `POST /api/register`: check the data, check the email is not already used, save the user 🎯
+- [x] Install `bcrypt` and hash passwords before saving 🎯 *What is hashing? Why not save the real password?*
+- [x] Route `POST /api/register`: check the data, check the email is not already used, save the user 🎯 *What is the `?` placeholder? (SQL injection)*
 - [ ] Route `POST /api/login`: find the user, compare the password with `bcrypt.compare` 🎯
 - [ ] Show friendly error messages (wrong password, email already exists…) 🎯 *Error handling / status codes 400, 401, 409, 500*
-- [ ] 📝 Make errors super visible: red border on the wrong field + message + a top summary box (or `alert()`)
-- [ ] 📝 Validate on the SERVER too (never trust the browser alone) 🎯 *Why validate twice?*
+- [x] 📝 Make errors super visible: red border on the wrong field + message + a top summary box (register ✅, login next)
+- [x] 📝 Validate on the SERVER too (never trust the browser alone) 🎯 *Why validate twice?* (register ✅)
 - [ ] Remember who is logged in (session or localStorage) and show "Hi, name!" + Logout 💾
 
 ## Phase 5: Shopping basket 🧺 (part of 20 marks)

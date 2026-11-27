@@ -291,3 +291,47 @@ ol {
   color: #B8256F;
   font-weight: bold;
 }
+
+/* ===== CA2: FORMS - make validation IMPOSSIBLE TO MISS (CA1 feedback!) ===== */
+.form-window {
+  max-width: 560px; /* forms are easier to fill when they are not too wide */
+  margin-left: auto; /* auto + auto = centred */
+  margin-right: auto;
+}
+
+.input-error { /* a field with a problem gets a thick pink-red border and a soft pink background */
+  border-color: #C0143C;
+  border-width: 3px;
+  background-color: #FFEAF0;
+}
+
+.error { /* the message under the field */
+  margin-top: 4px;
+  color: #C0143C;
+  font-weight: bold;
+}
+
+.hint { /* a small tip under a field, e.g. "At least 8 characters" */
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.form-summary { /* the big box at the top of the form */
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 2px solid #3B1F3A;
+  box-shadow: 4px 4px 0 #3B1F3A; /* same retro shadow as my windows */
+  font-weight: bold;
+}
+
+.form-summary.error { /* errors: pink */
+  background-color: #FFD6E3;
+  color: #8A0F2E;
+}
+
+.form-summary.success { /* success: mint green */
+  background-color: #D8F5E3;
+  color: #14532D;
+}
