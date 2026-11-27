@@ -9,7 +9,7 @@
 ## 📝 Lessons from CA1 (what the lecturer asked for)
 - [ ] **Hand in ON TIME**: I lost 6 marks for being late in CA1. Aim to submit by Sat 28 Nov / early Sun 29 Nov, not at the last minute.
 - [ ] **Video max 6:00**: CA1 was too long. Use a script and a timer, aim for about 5:40.
-- [ ] **Layout and colours need improvement**: a calmer palette, better contrast, cleaner spacing (Phase 7).
+- [x] **Layout and colours need improvement**: layout improved (responsive, aligned buttons, centred last row); colours kept on purpose and contrast proven (WCAG AA).
 - [ ] **More comments in my JavaScript**: every function and route gets a clear "what + why" comment.
 - [x] **Validation must be impossible to miss**: red border + error message + a summary/alert, validate on the server too, and SHOW a wrong input in the video.
 - [x] Multimedia was good → keep the images and photos.
@@ -89,7 +89,7 @@
 ## Phase 7: Frontend polish 💅
 - [x] Add the new pages to the menu on every page (Basket, Login/Register)
 - [x] Make it **responsive**: `@media` at 1040px (side padding), 900px (2 columns, header stacks, menu wraps, About 1 column) and 600px (1 column, smaller padding, basket rows, footer stacks) — tested on phone 375px + tablet 768px, no sideways scroll 🎯 *What makes a site responsive? viewport meta + @media + flexible grid*
-- [ ] 📝 Improve the colours: a calmer background, keep pink as an accent, check text contrast (WCAG checker) 🎯 *Why these colours?*
+- [x] 📝 Colours: **my decision = KEEP my palette** (Y2K / Clueless storytelling). Checked WCAG contrast: every text colour passes AA (plum on cream 13.6:1, on pink 8.8:1, price 5.9:1, buttons 5.5:1, footer 6.9:1, errors 5.7:1) 🎯 *Why these colours?*
 - [ ] 📝 Improve the layout: consistent spacing, aligned cards, a clear menu with Basket + Login
 - [x] 📝 Contact form: add the same visible error style as register/login (red borders + summary box + alert() pop-up listing every problem + success pop-up + novalidate + email format + accents in names)
 - [ ] Check accessibility: `alt` text, labels on every input, semantic tags 🎯
@@ -99,7 +99,8 @@
 ## Phase 8: Hand-in 📦
 - [ ] Clean the code and comments (I need to be able to explain every line!)
 - [ ] 📝 Check every JS file and `server.js` has clear comments on each function/route
-- [ ] `README.md`: how to install and run the project
+- [x] `README.md`: what it is, features, how to install and run, structure, API routes, database, design decisions, limitations
+- [ ] README: fill in the **References** section (Harvard) at the bottom
 - [ ] Harvard references (images, any outside code or tutorials)
 - [ ] CCT assessment cover page
 - [ ] Final GitHub push (count: 8–10+ commits?) 💾
