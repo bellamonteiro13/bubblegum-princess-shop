@@ -1,5 +1,5 @@
 // =====================================================================
-// db.js : the "phone line" between my Express server and MySQL 📞
+// db.js : the "phone line" between my Express server and MySQL
 // Any file that needs the database just does: const db = require("./db");
 // =====================================================================
 
@@ -9,7 +9,7 @@ const mysql = require("mysql2/promise");
 
 // createPool = instead of opening ONE connection, it keeps a small group of
 // connections ready to use. Like having a few phone lines instead of one,
-// so many customers can use the shop at the same time 📞📞📞
+// so many customers can use the shop at the same time
 const pool = mysql.createPool({
   // the values come from the .env file (process.env = "read the secret settings")
   // so my password is NEVER written inside the code

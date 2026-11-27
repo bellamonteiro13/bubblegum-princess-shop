@@ -1,13 +1,13 @@
 -- =====================================================================
 -- schema.sql : builds the database for the Bubblegum Princess shop
 -- How to run: open this file in MySQL Workbench and click the
--- lightning bolt ⚡ (Execute all). It is safe to run more than once.
+-- lightning bolt (Execute all). It is safe to run more than once.
 -- =====================================================================
 
 
 -- STEP 1: create our own database (our "apartment" inside the MySQL "building")
 -- IF NOT EXISTS = only create it if it isn't there yet, so no error the 2nd time
--- utf8mb4 = can save every character, even emojis 💖 and accents like "ã"
+-- utf8mb4 = can save every character, even emojis and accents like "ã"
 CREATE DATABASE IF NOT EXISTS bubblegum_shop
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 
--- STEP 5: check it worked 👀
+-- STEP 5: check it worked
 SHOW TABLES;      -- should list: products, users
 DESCRIBE users;    -- shows the columns of users
 DESCRIBE products; -- shows the columns of products

@@ -23,6 +23,7 @@
           <li><a href="closet.html">Shop</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
+          <li><a href="basket.html">Basket (<span class="basket-count">0</span>)</a></li>
           <li class="guest-only"><a href="login.html">Login</a></li> <!-- guest-only = hidden by auth.js when logged in -->
           <li class="guest-only"><a href="register.html">Register</a></li>
         </ul>
@@ -42,10 +43,10 @@
             <h1>The Closet</h1>
             <p>Pre-loved picks for lectures, late nights, and everything in between.</p>
          </div>
-         <!-- the cards are NOT written here anymore! 🪄
+         <!-- the cards are NOT written here anymore!
               products.js asks the server for the products (which come from MySQL)
               and builds one card for each product inside this empty shelf -->
-         <p id="productsMessage" class="info-message">Loading the closet... 👗</p> <!-- shows "loading" or an error -->
+         <p id="productsMessage" class="info-message">Loading the closet...</p> <!-- shows "loading" or an error -->
          <div class="card-grid" id="productGrid"></div> <!-- id = so JavaScript can find this shelf -->
         </div>
       </section>
@@ -58,6 +59,7 @@
     </div>
   </footer>
 <script src="auth.js"></script> <!-- shows "Hi, name!" + Logout in the menu when logged in -->
+<script src="basket.js"></script> <!-- the basket helpers (must load BEFORE products.js, which uses them) -->
 <script src="products.js"></script> <!-- the JS that fills the shelf with products -->
 </body>
 </html>

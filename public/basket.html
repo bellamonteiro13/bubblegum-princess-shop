@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--BASKET!-->
+<html lang="en">
+<head> <!-- HEAD: same as index.html (meta tags, Google Fonts and the link to style.css are explained there) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Basket | Bubblegum Princess </title>
+</head>
+<body>
+  <header class="site-header"> <!-- HEADER + MENU: same as index.html (explained there) -->
+    <div class="container header-content">
+      <div class="logo">
+        <a href="index.html">&#10084; Bubblegum Princess<span> &#10084;</span></a>
+      </div>
+      <nav>
+        <ul class="menu-list">
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="closet.html">Shop</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="basket.html">Basket (<span class="basket-count">0</span>)</a></li>
+          <li class="guest-only"><a href="login.html">Login</a></li>
+          <li class="guest-only"><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main> <!-- MAIN: the basket - basket-page.js fills it in -->
+    <div class="container">
+      <section class="window">
+        <div class="window-bar">
+          <span>my_basket.exe</span>
+          <span aria-hidden="true">─ ☐ ✕</span>
+        </div>
+        <div class="window-body">
+          <div class="window-header">
+            <h1>Your Basket</h1>
+            <p>Pre-loved pieces waiting for their new home.</p>
+          </div>
+
+          <!-- shown only when the basket is EMPTY -->
+          <div id="emptyBasket" class="empty-basket" hidden>
+            <p>Your basket is empty… for now!</p>
+            <a href="closet.html" class="button">Go to the closet</a>
+          </div>
+
+          <!-- the list of items: basket-page.js builds one <li> per product -->
+          <ul id="basketList" class="basket-list"></ul>
+
+          <!-- the total: role="status" = screen readers announce it when it changes -->
+          <p id="basketTotal" class="basket-total" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"> <!-- FOOTER: same as index.html (explained there) -->
+    <div class="container footer-content">
+    <p>&copy; 2026 Bubblegum Princess. All rights reserved.</p>
+    <p>A student project from CCT College Dublin</p>
+    </div>
+  </footer>
+<script src="auth.js"></script>        <!-- "Hi, name!" + Logout in the menu -->
+<script src="basket.js"></script>      <!-- the basket helpers (localStorage) -->
+<script src="basket-page.js"></script> <!-- draws THIS page: the list, Remove buttons and total -->
+</body>
+</html>

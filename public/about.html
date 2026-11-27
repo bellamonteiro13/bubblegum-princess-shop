@@ -24,6 +24,7 @@
           <li><a href="closet.html">Shop</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
+          <li><a href="basket.html">Basket (<span class="basket-count">0</span>)</a></li>
           <li class="guest-only"><a href="login.html">Login</a></li> <!-- guest-only = hidden by auth.js when logged in -->
           <li class="guest-only"><a href="register.html">Register</a></li>
         </ul>
@@ -77,7 +78,7 @@
               </figure>
 
             </div>
-            <p class="photo-text tagline">Same piece, a thousand stories. 💖</p>
+            <p class="photo-text tagline">Same piece, a thousand stories.</p>
             <p class="photo-text">A lot of clothes have a story, and once they are not right for you anymore, they can become special to someone else. It doesn't have to be the end of the cycle just because the world is focused on fast fashion and keeps telling you to buy new clothes all the time. I inherited a lot of clothes from my mom, my aunt and my grandma, and they became very special to me.</p>
           <!-- above i was having a lot of issues to organize the both <p> i wanted to centered the text so i had to create a class in CSS-->
             </div>
@@ -130,5 +131,6 @@
   </footer>
 
 <script src="auth.js"></script> <!-- shows "Hi, name!" + Logout in the menu when logged in -->
+<script src="basket.js"></script> <!-- basket helpers + the "Basket (2)" counter in the menu -->
 </body>
 </html>

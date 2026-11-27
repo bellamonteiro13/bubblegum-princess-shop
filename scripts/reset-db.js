@@ -1,10 +1,10 @@
 // =====================================================================
-// reset-db.js : puts the database back to the START, for testing 🔄
+// reset-db.js : puts the database back to the START, for testing
 // - deletes ALL users (so I can register the same email again)
 // - re-runs database/seed.sql (the 7 products go back to how they were)
 //
 // Run it with:  npm run reset-db
-// ⚠️ Only for testing! It really deletes every account in the users table.
+// WARNING: Only for testing! It really deletes every account in the users table.
 // =====================================================================
 
 // load DB_HOST, DB_PASSWORD... from .env (same settings as the server)
@@ -31,21 +31,21 @@ async function resetDatabase() {
   try {
     // 1) empty the users table (TRUNCATE = delete every row + restart the id at 1)
     await connection.query("TRUNCATE TABLE users");
-    console.log("🧹 users table emptied");
+    console.log("users table emptied");
 
     // 2) read seed.sql as text and run it (it empties products and inserts the 7 again)
     const seedFile = path.join(__dirname, "..", "database", "seed.sql");
     const seedSql = fs.readFileSync(seedFile, "utf8");
     await connection.query(seedSql);
-    console.log("🌱 products re-seeded from database/seed.sql");
+    console.log("products re-seeded from database/seed.sql");
 
-    console.log("✅ Database reset! You can test again 💖");
+    console.log("Database reset! You can test again");
   } catch (error) {
-    console.error("❌ Reset failed:", error.message);
+    console.error("Reset failed:", error.message);
     console.error("   Is Docker open and bubblegum_db running? (docker ps)");
     process.exitCode = 1; // tell the terminal it failed
   } finally {
-    // finally = runs whether it worked or not: always hang up the phone 📞
+    // finally = runs whether it worked or not: always hang up the phone
     await connection.end();
   }
 }

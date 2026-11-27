@@ -1,8 +1,8 @@
 -- =====================================================================
 -- seed.sql : fills the products table with the clothes from my CA1 closet
--- "seed" = the first data we plant in the database 🌱
+-- "seed" = the first data we plant in the database
 -- How to run: run schema.sql FIRST, then open this file in Workbench
--- and click the lightning bolt ⚡. Safe to run more than once.
+-- and click the lightning bolt. Safe to run more than once.
 -- =====================================================================
 
 -- go inside our shop's database
@@ -56,7 +56,7 @@ INSERT INTO products (name, description, price, image, size, item_condition) VAL
   24.00, 'images/item7.jpg', 'M', 'Excellent'
 );
 
--- check it worked 👀 SELECT = "read rows from this table" (* = all the columns)
+-- check it worked SELECT = "read rows from this table" (* = all the columns)
 SELECT * FROM products;
 
 -- bonus check: how many products? (the brief asks for at least 5)

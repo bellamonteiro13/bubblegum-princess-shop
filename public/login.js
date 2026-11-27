@@ -1,5 +1,5 @@
 // =====================================================================
-// login.js : checks the login form, asks the server, remembers the user 🔑
+// login.js : checks the login form, asks the server, remembers the user
 // =====================================================================
 
 const loginForm = document.getElementById("loginForm");
@@ -57,7 +57,7 @@ loginForm.addEventListener("submit", async function (event) {
     problems.forEach(function (fieldId) {
       showFieldError(fieldId, errors[fieldId]);
     });
-    showSummary("Please fix " + problems.length + " field(s) highlighted below. ✋", "error");
+    showSummary("Please fix " + problems.length + " field(s) highlighted below.", "error");
     document.getElementById(problems[0]).focus();
     return; // stop, don't call the server
   }
@@ -72,7 +72,7 @@ loginForm.addEventListener("submit", async function (event) {
     const result = await response.json();
 
     if (response.ok) {
-      // 3) REMEMBER who logged in, using the browser's localStorage 🗒️
+      // 3) REMEMBER who logged in, using the browser's localStorage
       // localStorage only saves TEXT, so JSON.stringify turns the object into text
       // (we save only id, name and email: NEVER the password)
       localStorage.setItem("currentUser", JSON.stringify(result.user));

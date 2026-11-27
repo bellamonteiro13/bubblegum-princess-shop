@@ -1,5 +1,5 @@
 // =====================================================================
-// register.js : checks the register form and sends it to the server 📝
+// register.js : checks the register form and sends it to the server
 // Same idea as my CA1 contact form (isValid + error messages), but now:
 //  - errors are IMPOSSIBLE to miss (red border + message + summary box)
 //  - if everything is OK, the data goes to the server with fetch()
@@ -108,7 +108,7 @@ registerForm.addEventListener("submit", async function (event) {
       showFieldError(fieldId, errors[fieldId]);
     });
     // big summary on top, e.g. "Please fix 2 fields..."
-    showSummary("Please fix " + problems.length + " field(s) highlighted below. ✋", "error");
+    showSummary("Please fix " + problems.length + " field(s) highlighted below.", "error");
     // put the cursor in the first wrong field, so the user knows where to start
     document.getElementById(problems[0]).focus();
     return; // STOP here: don't send anything to the server
@@ -124,7 +124,7 @@ registerForm.addEventListener("submit", async function (event) {
     const result = await response.json(); // the server's answer
 
     if (response.ok) {
-      // 201 Created 🎉
+      // 201 Created
       showSummary(result.message + " Taking you to the login page...", "success");
       registerForm.reset(); // empty the boxes (same as CA1)
       // wait 2 seconds so the user can read the message, then go to login

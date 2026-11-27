@@ -1,5 +1,5 @@
 // =====================================================================
-// server.js : the "shopkeeper" of Bubblegum Princess 🧑‍🍳
+// server.js : the "shopkeeper" of Bubblegum Princess
 // It receives requests from the browser, talks to the database,
 // and sends answers back. Start it with:  npm start  (or npm run dev)
 // =====================================================================
@@ -12,7 +12,7 @@ require("dotenv").config({ quiet: true }); // quiet = don't print an extra log l
 const express = require("express"); // the framework that makes building a server easy
 const path = require("path");       // built into Node: builds folder paths that work on any computer
 const db = require("./db");         // our connection to MySQL (see db.js)
-const bcrypt = require("bcrypt");   // turns passwords into a secret hash 🔒
+const bcrypt = require("bcrypt");   // turns passwords into a secret hash
 
 // 3) create the app (our shop) and choose the port (the "door number")
 const app = express();
@@ -69,7 +69,7 @@ app.get("/api/products", async (req, res) => {
 });
 
 // ---------------------------------------------------------------------
-// REGISTER 📝
+// REGISTER
 // ---------------------------------------------------------------------
 
 // the same "stencils" (regex) the browser uses, so the rules match on both sides
@@ -86,7 +86,7 @@ app.post("/api/register", async (req, res) => {
   // "|| {}" protects us if someone sends nothing at all
   const { fullName, email, password, repeatPassword } = req.body || {};
 
-  // 1) VALIDATE AGAIN ON THE SERVER 🛡️
+  // 1) VALIDATE AGAIN ON THE SERVER
   // the browser already checked, but anyone can skip the browser and send
   // data straight to this route, so the server must never trust it blindly
   const cleanName = String(fullName || "").trim();
@@ -115,7 +115,7 @@ app.post("/api/register", async (req, res) => {
   try {
     // 2) is this email already registered?
     // the "?" is a PLACEHOLDER: mysql2 puts the email in safely,
-    // so nobody can sneak SQL commands inside it (protects against SQL injection 💉)
+    // so nobody can sneak SQL commands inside it (protects against SQL injection)
     const [existing] = await db.query("SELECT id FROM users WHERE email = ?", [cleanEmail]);
     if (existing.length > 0) {
       // 409 = "Conflict": this email already exists
@@ -125,7 +125,7 @@ app.post("/api/register", async (req, res) => {
       });
     }
 
-    // 3) HASH the password 🔒 (never save the real password!)
+    // 3) HASH the password (never save the real password!)
     // 10 = "salt rounds": how many times bcrypt mixes it. More = safer but slower.
     const passwordHash = await bcrypt.hash(password, 10);
 
@@ -136,7 +136,7 @@ app.post("/api/register", async (req, res) => {
     );
 
     // 201 = "Created": a new thing (the account) was created
-    res.status(201).json({ message: `Welcome, ${cleanName}! Your account was created. 💖` });
+    res.status(201).json({ message: `Welcome, ${cleanName}! Your account was created.` });
   } catch (error) {
     console.error("Register error:", error.message);
     res.status(500).json({ message: "Sorry, something went wrong. Please try again later." });
@@ -144,7 +144,7 @@ app.post("/api/register", async (req, res) => {
 });
 
 // ---------------------------------------------------------------------
-// LOGIN 🔑
+// LOGIN
 // ---------------------------------------------------------------------
 
 // POST /api/login : checks the email + password and says if they are correct
@@ -179,13 +179,13 @@ app.post("/api/login", async (req, res) => {
 
     if (!passwordIsCorrect) {
       // 401 = "Unauthorized". The SAME message for "no such email" and "wrong password",
-      // on purpose: so a stranger can't find out which emails have accounts 🕵️
+      // on purpose: so a stranger can't find out which emails have accounts
       return res.status(401).json({ message: "Email or password is incorrect." });
     }
 
     // 4) success! send back the user's info, but NEVER the password hash
     res.json({
-      message: `Hi ${user.name}, welcome back! 💖`,
+      message: `Hi ${user.name}, welcome back!`,
       user: { id: user.id, name: user.name, email: user.email }
     });
   } catch (error) {
@@ -195,8 +195,8 @@ app.post("/api/login", async (req, res) => {
 });
 
 // ---------------------------------------------------------------------
-// START the server: open the door and wait for customers 🚪
+// START the server: open the door and wait for customers
 // ---------------------------------------------------------------------
 app.listen(PORT, () => {
-  console.log(`💖 Bubblegum Princess is running at http://localhost:${PORT}`);
+  console.log(`Bubblegum Princess is running at http://localhost:${PORT}`);
 });

@@ -22,6 +22,7 @@
           <li><a href="closet.html">Shop</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
+          <li><a href="basket.html">Basket (<span class="basket-count">0</span>)</a></li>
           <li class="guest-only"><a href="login.html">Login</a></li> <!-- guest-only = hidden by auth.js when logged in -->
           <li class="guest-only"><a href="register.html">Register</a></li>
         </ul>
@@ -39,7 +40,7 @@
         <div class="window-body">
           <div class="window-header">
             <h1>Join the closet!</h1>
-            <p>Create your account to start shopping pre-loved pieces. 💖</p>
+            <p>Create your account to start shopping pre-loved pieces.</p>
           </div>
 
           <!-- SUMMARY BOX: a big message at the top of the form (errors in pink, success in green)
@@ -85,6 +86,7 @@
     </div>
   </footer>
 <script src="auth.js"></script> <!-- shows "Hi, name!" + Logout in the menu when logged in -->
+<script src="basket.js"></script> <!-- basket helpers + the "Basket (2)" counter in the menu -->
 <script src="register.js"></script> <!-- the JS that checks the form and talks to the server -->
 </body>
 </html>

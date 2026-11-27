@@ -1,10 +1,10 @@
 # =====================================================================
-# docker-compose.yml : the "instruction card" for my shop's database 🐳
+# docker-compose.yml : the "instruction card" for my shop's database
 # It builds a MySQL 8.0 "lunchbox" (container) just for this project.
 #
 # Start it:  docker compose up -d     (Docker Desktop must be open)
 # Stop it:   docker compose down      (the data is kept in the volume)
-# Reset it:  docker compose down -v   (⚠️ deletes the data, then "up" rebuilds it)
+# Reset it:  docker compose down -v   (WARNING: deletes the data, then "up" rebuilds it)
 #
 # The passwords are NOT written here: Docker Compose reads them
 # automatically from the .env file in this same folder.
@@ -24,12 +24,12 @@ services:
     volumes:
       # the "drawer" where MySQL keeps the data, so it survives when the box is closed
       - bubblegum_data:/var/lib/mysql
-      # MAGIC ✨: on the very FIRST start, MySQL runs every .sql file in this folder
+      # MAGIC: on the very FIRST start, MySQL runs every .sql file in this folder
       # (in alphabetical order: schema.sql, then seed.sql), so the tables and the
       # 7 products are created automatically. ":ro" = read-only.
       - ./database:/docker-entrypoint-initdb.d:ro
     command:
-      - --character-set-server=utf8mb4  # save every character (accents, emojis 💖)
+      - --character-set-server=utf8mb4  # save every character (accents, emojis)
       - --collation-server=utf8mb4_unicode_ci
     healthcheck:                        # Docker checks every 10s if MySQL is really ready
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]

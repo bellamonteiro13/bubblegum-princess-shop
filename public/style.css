@@ -337,7 +337,7 @@ ol {
 }
 
 /* ===== CA2: LOGGED-IN MENU ===== */
-.menu-greeting { /* "Hi, Isabella! 💖" in the menu */
+.menu-greeting { /* "Hi, Isabella!" in the menu */
   font-weight: bold;
   color: #B8256F;
 }
@@ -348,7 +348,7 @@ ol {
   padding: 0;
   font: inherit; /* same font and size as the links */
   color: #3B1F3A;
-  cursor: pointer; /* the little hand 👆 */
+  cursor: pointer; /* the little hand */
 }
 
 .logout-button:hover {
@@ -358,4 +358,82 @@ ol {
 
 .form-switch { /* "New here? Create an account" under the form */
   margin-top: 20px;
+}
+
+/* ===== CA2: BASKET ===== */
+.add-button { /* "Add to basket" on each product card */
+  width: 100%; /* full width of the card = easy to tap on a phone */
+  cursor: pointer;
+}
+
+.add-button.added { /* after adding: lilac, so it looks "done" */
+  background-color: #C4A7E3;
+  color: #3B1F3A;
+  cursor: default;
+}
+
+.basket-list {
+  list-style: none; /* no bullet points */
+  margin-top: 10px;
+}
+
+.basket-item { /* one row: [photo] name ... price [Remove] */
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto; /* photo | name (takes the rest) | price | button */
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 2px dashed #C4A7E3; /* a cute dashed line between items */
+}
+
+.basket-item img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  object-position: top; /* keep faces/tops visible */
+  border: 2px solid #3B1F3A;
+}
+
+.basket-item-name {
+  font-weight: bold;
+}
+
+.remove-button { /* small outlined button so it doesn't compete with checkout */
+  background: #FFFFFF;
+  border: 2px solid #3B1F3A;
+  padding: 6px 12px;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.remove-button:hover {
+  background-color: #FFD6E3;
+}
+
+.basket-total { /* the total, big and clear */
+  margin-top: 20px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.empty-basket {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* line up the "Add to basket" buttons at the BOTTOM of every card,
+   even when the descriptions have different lengths */
+#productGrid .card {
+  display: flex;
+  flex-direction: column; /* stack the pieces of the card from top to bottom */
+}
+
+#productGrid .add-button {
+  margin-top: auto; /* "push me down as far as possible" */
+}
+
+#productGrid .price {
+  margin-bottom: 12px; /* a little space between the price and the button */
 }

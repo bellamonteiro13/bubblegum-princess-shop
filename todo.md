@@ -54,7 +54,7 @@
 - [x] Change `closet.html`: remove the hard-coded cards, leave an empty grid
 - [x] New `products.js`: use `fetch()` to get the products and build the cards (createElement + textContent = safe from XSS 🎯) 🎯 *What is fetch? async/await?*
 - [x] Each card shows image, name, description, size/condition, price
-- [ ] "Add to basket" button on each card (comes with Phase 5)
+- [x] "Add to basket" button on each card (becomes "In your basket ✓")
 - [ ] Small fix: item7 photo crops the head → keep the top of photos visible (CA1 `show-top`)
 - [ ] (Bonus) Home page "Fresh in the Closet" also loaded from the DB 💾
 - [ ] (Polish, Phase 7) Last row has 1 lonely card (7 products) → either add 2 products (9 = 3×3, needs photos + Harvard refs) or centre the last row with CSS
@@ -73,11 +73,12 @@
 - [x] Remember who is logged in (localStorage `currentUser`, via `auth.js` on every page) and show "Hi, name!" + Logout 🎯 *Limitation: a real shop would use sessions/tokens* 💾
 
 ## Phase 5: Shopping basket 🧺 (part of 20 marks)
-- [ ] "Add to basket" saves the product in the basket (localStorage) 🎯 *What is localStorage?*
-- [ ] Create `basket.html`: list the products in the basket
-- [ ] "Remove" button for each item
-- [ ] Calculate and show the total price 🎯 *How is the total calculated?*
-- [ ] Basket counter in the menu (e.g. "Basket (2)") 💾
+- [x] "Add to basket" saves the product in the basket (localStorage, `basket.js`) 🎯 *What is localStorage? Why JSON.stringify/parse?*
+- [x] Each pre-loved piece can only be added ONCE (one-of-a-kind!) 🎯 *Why no quantity?*
+- [x] Create `basket.html` + `basket-page.js`: list the products in the basket (+ empty basket message)
+- [x] "Remove" button for each item (`.filter`)
+- [x] Calculate and show the total price (`.reduce`) 🎯 *How is the total calculated?*
+- [x] Basket counter in the menu (e.g. "Basket (2)") on every page 💾
 
 ## Phase 6: Checkout ✅ (10 marks, with the frontend)
 - [ ] Create `checkout.html`: show the items + total

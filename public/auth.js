@@ -1,5 +1,5 @@
 // =====================================================================
-// auth.js : runs on EVERY page and updates the menu 👋
+// auth.js : runs on EVERY page and updates the menu
 // - logged in  → hide "Login" / "Register", show "Hi, Name!" + Logout
 // - logged out → show "Login" / "Register"
 // =====================================================================
@@ -29,11 +29,11 @@ function updateMenu() {
     item.hidden = true;
   });
 
-  // build: <li class="menu-greeting">Hi, Isabella! 💖</li>
+  // build: <li class="menu-greeting">Hi, Isabella!</li>
   const greeting = document.createElement("li");
   greeting.className = "menu-greeting";
   // split(" ")[0] = only the first name, so the menu doesn't get too long
-  greeting.textContent = "Hi, " + user.name.split(" ")[0] + "! 💖";
+  greeting.textContent = "Hi, " + user.name.split(" ")[0] + "!";
 
   // build: <li><button class="logout-button">Logout</button></li>
   const logoutItem = document.createElement("li");

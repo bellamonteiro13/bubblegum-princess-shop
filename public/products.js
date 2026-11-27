@@ -1,5 +1,5 @@
 // =====================================================================
-// products.js : fills the closet page with products FROM THE DATABASE 👗
+// products.js : fills the closet page with products FROM THE DATABASE
 // The journey: this file → fetch("/api/products") → Express (server.js)
 //              → MySQL → back to Express → back here as JSON → cards on the page
 // =====================================================================
@@ -12,7 +12,7 @@ const productsMessage = document.getElementById("productsMessage");
 // async = this function has to WAIT for the server, so we can use "await" inside it
 async function loadProducts() {
   try {
-    // fetch = the browser sends a request to our server (like ordering at a counter 🛎️)
+    // fetch = the browser sends a request to our server (like ordering at a counter)
     // await = wait here until the answer arrives
     const response = await fetch("/api/products");
 
@@ -27,7 +27,7 @@ async function loadProducts() {
 
     // no products in the database? tell the customer instead of showing an empty page
     if (products.length === 0) {
-      productsMessage.textContent = "The closet is empty right now. Come back soon! 💖";
+      productsMessage.textContent = "The closet is empty right now. Come back soon!";
       return; // stop the function here
     }
 
@@ -82,9 +82,36 @@ function createProductCard(product) {
   price.className = "price";
   price.textContent = "€" + Number(product.price).toFixed(2);
 
+  // <button class="button add-button">Add to basket</button>
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "button add-button";
+
+  // if this piece is ALREADY in the basket (e.g. the user came back to this page),
+  // show it as added straight away
+  if (isInBasket(product.id)) {
+    markAsAdded(addButton);
+  } else {
+    addButton.textContent = "Add to basket";
+  }
+
+  // when clicked: put it in the basket (addToBasket lives in basket.js)
+  addButton.addEventListener("click", function () {
+    addToBasket(product);
+    markAsAdded(addButton);
+  });
+
   // put all the pieces inside the card, in order
-  card.append(img, title, description, details, price);
+  card.append(img, title, description, details, price, addButton);
   return card; // give the finished card back to loadProducts
+}
+
+// markAsAdded: changes the button so the customer SEES it worked
+// disabled = can't click again (each pre-loved piece is one-of-a-kind!)
+function markAsAdded(button) {
+  button.textContent = "In your basket ✓";
+  button.disabled = true;
+  button.classList.add("added");
 }
 
 // run it as soon as the page loads!
